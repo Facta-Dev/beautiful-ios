@@ -1,10 +1,10 @@
 ---
-name: "ship"
+name: "release-prep"
 description: "Cuts a release of the <app> iOS app: runs the gate ladder, checks the archive configuration (Swift 6 mode, signing, privacy manifest, entitlements, deployment target) and reports the artifacts."
 division: core
 ---
 
-# `<app>` ship skill
+# `<app>` release-prep skill
 
 > Reusable workflow for taking a change from "green on my machine" to "the
 > gates are green and the archive is reproducible". An agent invokes this
