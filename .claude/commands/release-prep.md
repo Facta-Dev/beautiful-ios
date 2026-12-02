@@ -1,14 +1,14 @@
 ---
-name: ship
-description: "Delegate to the ship skill — run the <app> iOS gate ladder, check the archive configuration (Swift 6 mode, signing, privacy manifest, entitlements, deployment target) and report the artifacts."
+name: release-prep
+description: "Delegate to the release-prep skill — run the <app> iOS gate ladder, check the archive configuration (Swift 6 mode, signing, privacy manifest, entitlements, deployment target) and report the artifacts."
 division: core
 ---
 
-# /ship
+# /release-prep
 
 ## Delegate
 
-Delegate to the **ship** skill. User-invoked only: activate when the user asks
+Delegate to the **release-prep** skill. User-invoked only: activate when the user asks
 to ship, cut a build, prepare an archive or check that the tree is in a
 releasable state.
 
