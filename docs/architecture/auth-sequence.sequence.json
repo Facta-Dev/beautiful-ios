@@ -2,7 +2,7 @@
   "schema_version": 1,
   "diagram_type": "sequence",
   "meta": {
-    "title": "beautifulios — Sign-in Sequence (Keychain + authoritative server)",
+    "title": "beautiful-ios — Sign-in Sequence (Keychain + authoritative server)",
     "quality_profile": "showcase",
     "views": [
       {

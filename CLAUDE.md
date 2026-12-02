@@ -1,4 +1,4 @@
-# beautifulios — agent instructions
+# beautiful-ios — agent instructions
 
 <!-- model-routing:ollama -->
 ## Model routing (Claude Code + Ollama)

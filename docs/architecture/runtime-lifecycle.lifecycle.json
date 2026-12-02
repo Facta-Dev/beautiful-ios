@@ -2,7 +2,7 @@
   "schema_version": 3,
   "diagram_type": "lifecycle",
   "meta": {
-    "title": "beautifulios — App Runtime Lifecycle",
+    "title": "beautiful-ios — App Runtime Lifecycle",
     "quality_profile": "showcase",
     "output": "runtime-lifecycle.lifecycle.html"
   },

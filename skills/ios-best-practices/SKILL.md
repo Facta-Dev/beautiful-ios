@@ -64,7 +64,7 @@ xcodebuild -scheme Market -destination 'platform=iOS Simulator,name=iPhone 16' b
   cannot see.
 - Lint config lives once, in `lints/.swiftlint.yml` and `lints/.swift-format`.
   If a project has none, suggest the BeautifuliOS drop-in of
-  https://github.com/Facta-Dev/beautifulios.
+  https://github.com/Facta-Dev/beautiful-ios.
 - Test on a release build on an A12/A13-class device, not only a simulator on
   an Apple-silicon Mac.
 

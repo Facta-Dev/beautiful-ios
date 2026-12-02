@@ -2,7 +2,7 @@
   "schema_version": 2,
   "diagram_type": "workflow",
   "meta": {
-    "title": "beautifulios — Trust Algorithm (Keychain + authoritative server)",
+    "title": "beautiful-ios — Trust Algorithm (Keychain + authoritative server)",
     "quality_profile": "showcase",
     "output": "auth-algorithm.workflow.html"
   },

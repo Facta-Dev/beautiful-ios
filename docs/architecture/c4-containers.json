@@ -2,7 +2,7 @@
   "schema_version": 1,
   "diagram_type": "architecture",
   "meta": {
-    "title": "beautifulios — Container Architecture",
+    "title": "beautiful-ios — Container Architecture",
     "quality_profile": "showcase",
     "views": [
       {

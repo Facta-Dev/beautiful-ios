@@ -7,8 +7,8 @@
     "name": "Facta-Dev",
     "url": "https://github.com/Facta-Dev"
   },
-  "homepage": "https://github.com/Facta-Dev/beautifulios",
-  "repository": "https://github.com/Facta-Dev/beautifulios",
+  "homepage": "https://github.com/Facta-Dev/beautiful-ios",
+  "repository": "https://github.com/Facta-Dev/beautiful-ios",
   "license": "MIT",
   "keywords": [
     "apns",
@@ -38,9 +38,9 @@
           "Review iOS code with cited rules",
           "Port RN, web or UIKit screens to SwiftUI"
         ],
-        "websiteURL": "https://github.com/Facta-Dev/beautifulios",
-        "supportURL": "https://github.com/Facta-Dev/beautifulios/issues",
-        "privacyPolicyURL": "https://github.com/Facta-Dev/beautifulios/blob/main/PRIVACY.md",
+        "websiteURL": "https://github.com/Facta-Dev/beautiful-ios",
+        "supportURL": "https://github.com/Facta-Dev/beautiful-ios/issues",
+        "privacyPolicyURL": "https://github.com/Facta-Dev/beautiful-ios/blob/main/PRIVACY.md",
         "defaultPrompt": [
           "Review this SwiftUI screen and list what to fix first",
           "Port this React Native screen to SwiftUI",
