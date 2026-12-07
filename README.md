@@ -189,20 +189,25 @@ The unbreakable rules:
 
 ## Architecture diagrams
 
+<p align="center">
+  <img src="docs/architecture/c4-containers.svg" alt="C4 container diagram of the native iOS app: the iPhone user, the app target with its router and DI, the feature packages cut into UI, Domain and Data slices, GRDB and the Keychain as device-local state, and the authoritative backend API" width="720">
+</p>
+
 The repo ships eight [Archify](https://github.com/tt-a1i/archify) diagrams under
-`docs/architecture/`, each a standalone HTML page you can open, explore and share:
+`docs/architecture/`, each a standalone HTML page you can open, explore and share,
+paired with an exported static SVG:
 the [index](docs/architecture/README.md) explains every one of them.
 
-| Diagram | What it shows |
-|---|---|
-| [C4 / containers](docs/architecture/c4-containers.html) | The iPhone user → the app target → the feature packages → GRDB, the Keychain and the authoritative backend API |
-| [Services / slices](docs/architecture/services-slices.architecture.html) | The SwiftPM package graph and its dependency walls — no cross-feature imports, no UI framework in Domain |
-| [Auth algorithm](docs/architecture/auth-algorithm.workflow.html) | Sign in with Apple, a passkey or OIDC + PKCE → token exchange → the Keychain → the bearer per request → refresh, refusal and sign-out |
-| [Outbox algorithm](docs/architecture/outbox-algorithm.workflow.html) | The GRDB outbox row, its idempotency key, the three drain triggers and the server-resolved conflict |
-| [Auth sequence](docs/architecture/auth-sequence.sequence.html) | The sign-in and authorized-call chain across the screen, the ViewModel, the identity provider, the API and the Keychain |
-| [Outbox sequence](docs/architecture/outbox-sequence.sequence.html) | The offline mutation, its one transaction, the drain batch and the rejected change coming back visible |
-| [Data / state flow](docs/architecture/database-dataflow.dataflow.html) | Where persistent and state data goes: the cache and outbox in GRDB, the secrets in the Keychain, the truth at the server |
-| [Runtime lifecycle](docs/architecture/runtime-lifecycle.lifecycle.html) | Launch → compose → scene → load → ready, plus the rendered offline/forbidden states and the background drain loop |
+| Diagram | SVG | What it shows |
+|---|---|---|
+| [C4 / containers](docs/architecture/c4-containers.html) | [svg](docs/architecture/c4-containers.svg) | The iPhone user → the app target → the feature packages → GRDB, the Keychain and the authoritative backend API |
+| [Services / slices](docs/architecture/services-slices.architecture.html) | [svg](docs/architecture/services-slices.architecture.svg) | The SwiftPM package graph and its dependency walls — no cross-feature imports, no UI framework in Domain |
+| [Auth algorithm](docs/architecture/auth-algorithm.workflow.html) | [svg](docs/architecture/auth-algorithm.workflow.svg) | Sign in with Apple, a passkey or OIDC + PKCE → token exchange → the Keychain → the bearer per request → refresh, refusal and sign-out |
+| [Outbox algorithm](docs/architecture/outbox-algorithm.workflow.html) | [svg](docs/architecture/outbox-algorithm.workflow.svg) | The GRDB outbox row, its idempotency key, the three drain triggers and the server-resolved conflict |
+| [Auth sequence](docs/architecture/auth-sequence.sequence.html) | [svg](docs/architecture/auth-sequence.sequence.svg) | The sign-in and authorized-call chain across the screen, the ViewModel, the identity provider, the API and the Keychain |
+| [Outbox sequence](docs/architecture/outbox-sequence.sequence.html) | [svg](docs/architecture/outbox-sequence.sequence.svg) | The offline mutation, its one transaction, the drain batch and the rejected change coming back visible |
+| [Data / state flow](docs/architecture/database-dataflow.dataflow.html) | [svg](docs/architecture/database-dataflow.dataflow.svg) | Where persistent and state data goes: the cache and outbox in GRDB, the secrets in the Keychain, the truth at the server |
+| [Runtime lifecycle](docs/architecture/runtime-lifecycle.lifecycle.html) | [svg](docs/architecture/runtime-lifecycle.lifecycle.svg) | Launch → compose → scene → load → ready, plus the rendered offline/forbidden states and the background drain loop |
 
 ## The lints config
 
