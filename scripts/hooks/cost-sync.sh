@@ -23,6 +23,9 @@ except Exception: pass' 2>/dev/null)
 [ -n "$cwd" ] && [ -d "$cwd" ] || exit 0
 root=$(git -C "$cwd" rev-parse --show-toplevel 2>/dev/null) || exit 0
 [ -z "$root" ] && exit 0
+mkdir -p "$root/.claude"
+exec 9>"$root/.claude/.costs-sync.lock" 2>/dev/null || exec 9>/dev/null
+flock 9 2>/dev/null || true
 CLAUDE_STOP_PAYLOAD="$input" python3 - "$root" <<'PY' || true
 import json
 import os
@@ -81,20 +84,21 @@ for path in files:
         continue
     for turn in turns:
         model = turn.get("model") or "?"
+        tokens = turn.get("tokens") or {}
         entry = models.setdefault(model, empty())
         entry["turns"] += 1
-        entry["input_tokens"] += turn["tokens"].get("input", 0)
-        entry["output_tokens"] += turn["tokens"].get("output", 0)
-        entry["cache_read_tokens"] += turn["tokens"].get("cache_read", 0)
+        entry["input_tokens"] += int(tokens.get("input") or 0)
+        entry["output_tokens"] += int(tokens.get("output") or 0)
+        entry["cache_read_tokens"] += int(tokens.get("cache_read") or 0)
         entry["cache_write_tokens"] += (
-            turn["tokens"].get("cache_write_5m", 0) + turn["tokens"].get("cache_write_1h", 0)
+            int(tokens.get("cache_write_5m") or 0) + int(tokens.get("cache_write_1h") or 0)
         )
         entry["total_tokens"] = (
             entry["input_tokens"] + entry["output_tokens"]
             + entry["cache_read_tokens"] + entry["cache_write_tokens"]
         )
         try:
-            cost = prices.cost(model, turn["tokens"], turn.get("timestamp"),
+            cost = prices.cost(model, tokens, turn.get("timestamp"),
                                fast=bool(turn.get("fast")))
         except Exception:
             cost = None
@@ -114,6 +118,8 @@ if out.is_file():
         state = json.loads(out.read_text())
     except Exception:
         state = {}
+if not isinstance(state, dict):
+    state = {}
 sessions = state.get("sessions") if isinstance(state.get("sessions"), dict) else {}
 
 now = datetime.now(timezone.utc).isoformat(timespec="seconds")
@@ -143,7 +149,7 @@ state = {
     "sessions": sessions,
 }
 out.parent.mkdir(parents=True, exist_ok=True)
-tmp = out.with_name(".costs.json.tmp")
+tmp = out.with_name(".costs.json.tmp.%d" % os.getpid())
 tmp.write_text(json.dumps(state, indent=2, sort_keys=True) + "\n")
 os.replace(tmp, out)
 PY

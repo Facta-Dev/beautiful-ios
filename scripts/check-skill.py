@@ -376,7 +376,7 @@ def _parse_quoted(raw: str, line_no: int) -> str:
             i += 1
             continue
         if i + 1 >= len(inner):
-            break
+            raise YamlError(line_no, "unterminated escape in quoted string")
         nxt = inner[i + 1]
         mapping = {"n": "\n", "t": "\t", "r": "\r", "\\": "\\", '"': '"'}
         out.append(mapping.get(nxt, nxt))
@@ -1082,8 +1082,8 @@ class Checker:
             self.add(files_dir, 1, "missing files/ directory")
             return
         for rel_path, line in refs:
-            target = files_dir / rel_path
-            if not target.is_file():
+            target = (files_dir / rel_path).resolve()
+            if not target.is_file() or not target.is_relative_to(files_dir.resolve()):
                 self.add(script, line, "references %s, which is not under files/" % rel_path)
 
 
@@ -1103,7 +1103,7 @@ def _normalize_url(raw: str) -> str:
 
 
 def _is_relative(url: str) -> bool:
-    if not url or url.startswith("#") or url.startswith("//"):
+    if not url or url.startswith("#") or url.startswith("//") or url.startswith("/"):
         return False
     if SCHEME_RE.match(url):
         return False

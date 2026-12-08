@@ -62,7 +62,7 @@ if has 'git[[:space:]]+push[[:space:]]' && has "(main|master)${T}" \
 fi
 
 # chmod -R 777
-if has 'chmod[[:space:]]+-R[[:space:]]+777'; then
+if has 'chmod[[:space:]]+-R[[:space:]]+0*777'; then
   echo "guard-bash: BLOCKED — chmod -R 777 (world-writable recursive) is never acceptable." >&2
   exit 2
 fi

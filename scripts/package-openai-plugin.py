@@ -54,6 +54,7 @@ def build(root: Path, out: Path) -> List[Path]:
         for relative in files:
             info = zipfile.ZipInfo(relative.as_posix(), FIXED_TIME)
             info.compress_type = zipfile.ZIP_DEFLATED
+            info.create_system = 3
             info.external_attr = 0o644 << 16
             archive.writestr(info, (root / relative).read_bytes())
     return files

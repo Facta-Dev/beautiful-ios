@@ -20,6 +20,11 @@ else
   exit 1
 fi
 
+test -f lints/check/violations.swift || {
+  echo "check-lints: FAIL — missing fixture lints/check/violations.swift" >&2
+  exit 1
+}
+
 if swiftlint --strict --config lints/.swiftlint.yml lints/check/violations.swift >/tmp/swiftlint-violations.log 2>&1; then
   echo "check-lints: FAIL — the violation harness stayed quiet" >&2
   exit 1
