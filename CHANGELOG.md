@@ -6,6 +6,17 @@ All notable changes to this project are listed here. Versions follow
 
 ## 2026-12-14
 
+### Added
+
+- Added the
+  [`design-critique-reviewer`](.claude/agents/client/design-critique-reviewer.md)
+  agent to the kit's `client` layer: audits SwiftUI screens and the
+  `Core/DesignSystem` foundation (token integrity, shared status contract,
+  accessibility built in, tier-gated delight) with a `BLOCK/WARN/PASS`
+  line-anchored report — a Facta-Dev customization of the ei2
+  [`specialist-design`](https://facta.dev/products/ei2) methodology, used
+  under its MIT license (see `CREDITS.md`).
+
 ### Changed
 
 - Recorded the companion-series registry sweep: the README `Siblings` section
