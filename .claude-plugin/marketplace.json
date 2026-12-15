@@ -9,7 +9,8 @@
     {
       "name": "beautiful-ios",
       "source": "./",
-      "description": "Skills that teach Claude to write, review, and port idiomatic Swift 6 + SwiftUI apps, with the package and main-actor contract and a proven SwiftLint config."
+      "description": "Skills that teach Claude to write, review, and port idiomatic Swift 6 + SwiftUI apps, with the package and main-actor contract and a proven SwiftLint config.",
+      "version": "0.1.2"
     }
   ]
 }
